@@ -28,7 +28,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node test/bridge.test.mjs && node test/schema.test.mjs && node test/environment.test.mjs && node test/official-bridge.test.mjs && node test/preset.test.mjs && node test/cordis-mount.test.mjs",
+    "test": "node test/invocation.test.mjs && node test/bridge.test.mjs && node test/schema.test.mjs && node test/environment.test.mjs && node test/official-bridge.test.mjs && node test/preset.test.mjs && node test/cordis-mount.test.mjs",
     "test:live": "DSH_REVERSE_MODE_LIVE=1 node test/live-rea.test.mjs",
     "doctor": "node scripts/doctor.mjs",
     "check:rows": "node scripts/check-rows.mjs",
