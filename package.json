@@ -1,6 +1,6 @@
 {
   "name": "dsh-reverse-mode",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "description": "Reverse-engineering agent preset for DeepSeek Harness: a REA (rea-agents) MCP bridge mounted only by the 逆向模式 preset",
   "license": "MIT",
   "author": "xingxue-ux (https://github.com/xingxue-ux)",
@@ -49,6 +49,6 @@
   },
   "engines": {
     "node": "^22.19.0 || ^24.11.0 || >=26.0.0",
-    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+    "dsh": ">=0.4.0-alpha.2 <0.5.0-0"
   }
 }

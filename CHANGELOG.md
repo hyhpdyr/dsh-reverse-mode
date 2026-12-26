@@ -54,9 +54,26 @@
   `failOnStartupError` / `reconnect` **签名未变**；`ToolDefinition` 仍是
   `name` / `description` / `parameters` / `output.{schema,render}` / `timeoutMs` /
   `execute`。因此 `lib/` 无需改动。
+
 ## [0.3.8] - 2026-12-26
 
+适配 **DeepSeek Harness `0.4.0-alpha.2`**。`standard` 预设在 0.4 移除了
+`@deepseek-ai/dsh-workflow-ptc` / `@deepseek-ai/dsh-tool-workflow`，新增
+`progress-updates` 并要求 `tool-cordis` / `tool-document`，旧快照的子插件挂载失败会让
+整个逆向模式预设被拒绝。
+
 ### Fixed
+
+- **预设快照同步到 DSH 0.4.0-alpha.2**：取 `standard` 的 27 个子插件原文 **+ 唯一
+  `rea-bridge` 行 = 28 行**；保留历史 `tool-fs.applyPatch: false` 的 edit-only 覆盖。
+- **`engines.dsh` 改为 `>=0.4.0-alpha.2 <0.5.0-0`**：本快照与 0.4 预装包绑定，不匹配时
+  由插件管理器明确拒绝，避免挂上缺行的预设。
+- **官方桥解析优先使用运行中 DSH 自己的 `node_modules`**：旧的
+  `~/.dsh/profiles/node_modules` link farm 可能仍指向 0.2.x；优先探测当前 harness 根目录，
+  防止解析到过期的 `@deepseek-ai/dsh-mcp-client`。
+- **测试与 `check:rows` 适配全局 DSH 安装**：新增 `test/shared-modules.mjs` 统一定位
+  当前 Node 前缀下的 DSH 包；`preset` 测试按 28 行对比 0.4 的 `standard`（含 `tool-fs`
+  唯一允许覆盖），`check-rows` 增加全局 DSH 搜索路径。
 
 - **REA 版本被焊死，一台机器上出现两份不同版本的 REA。** 0.3.5 及以前，预设行写死
   `version: '6.4.0'`，启动命令固定为 `npx -y rea-agents@6.4.0 mcp`。用户已经全局安装的
@@ -73,7 +90,7 @@
   实际解析出的 CLI，`lib/environment.js` 的 doctor 调用复用同一份 command/args，不再固定
   拼 `npx -y rea-agents@<version>`。
 - 预设行改为 `version: auto` + `runner: auto`，注释说明何时才应显式固定版本；预设快照
-  基于 0.3.6（DSH `0.2.2-rc.3`）的 `standard` 24 行 + 唯一 `rea-bridge` 行。
+  同步到 DSH `0.4.0-alpha.2` 的 `standard` 27 行 + 唯一 `rea-bridge` 行。
 - **provider 正则兼容**：REA 6.9 的本地路径 `pattern` 使用 JS 专有的 `\uXXXX` 转义
   （实测为 `\uD800-\uDFFF`），DeepSeek 等用非 ECMAScript 引擎校验 `pattern` 的 provider 会返回
   `Invalid schema for function 'rea__binary_session': "^[^\\uD800-\\uDFFF]*$" is not a "regex"`

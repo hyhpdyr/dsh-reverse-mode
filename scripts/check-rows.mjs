@@ -68,6 +68,10 @@ function searchPaths() {
   push(process.env.DSH_INSTALL_DIR)
   push(process.env.DSH_PROFILE_DIR)
 
+  // DSH 0.4's global installation under the running Node prefix. The legacy
+  // ~/.dsh/profiles/node_modules link farm can still point at an older DSH.
+  push(resolve(dirname(process.execPath), '..', 'lib', 'node_modules', '@deepseek-ai', 'dsh'))
+
   // Every profile directory: a `link:`-installed plugin (this one) lives there.
   const profilesHome = join(homedir(), '.dsh', 'profiles')
   if (existsSync(profilesHome)) {

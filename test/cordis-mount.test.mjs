@@ -18,14 +18,20 @@ import { chmodSync, existsSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { findSharedModules } from './shared-modules.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 
-const sharedModules = join(homedir(), '.dsh', 'profiles', 'node_modules')
-const cordisEntry = join(sharedModules, '@deepseek-ai', 'cordis', 'lib', 'index.js')
-if (!existsSync(cordisEntry)) {
+const sharedModules = findSharedModules('@deepseek-ai/cordis/lib/index.js')
+const cordisEntry = sharedModules === null ? '' : join(sharedModules, '@deepseek-ai', 'cordis', 'lib', 'index.js')
+if (sharedModules === null || !existsSync(cordisEntry)) {
   process.stdout.write(`skip: the cordis runtime is not reachable at ${cordisEntry}\n`)
   process.exit(0)
+}
+
+if (sharedModules !== null) {
+  process.env.DSH_PROFILE_DIR = sharedModules
+  delete process.env.DSH_HOME
 }
 
 const { Context } = await import(pathToFileURL(cordisEntry).href)

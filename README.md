@@ -96,7 +96,7 @@ dsh plugin --profile web add 'link:/absolute/path/to/dsh-reverse-mode'
 
 插件管理器会把声明了 `dsh.bundle` 的包自动选中为 profile bundle，其 `presets/reverse.patch.yml` 随即在启动时 `insert` 出 `preset-reverse-engineering` 声明。也可以在 Web 侧边栏的 **Plugins** 页里安装同一个包名或本地路径。
 
-兼容性由 `package.json` 的 `engines.dsh` 声明（当前 `>=0.3.0-rc.2 <0.4.0-0`）：预设子插件
+兼容性由 `package.json` 的 `engines.dsh` 声明（当前 `>=0.4.0-alpha.2 <0.5.0-0`）：预设子插件
 列表是宿主 `standard` 预设的快照，版本不匹配时宁可让插件管理器明确拒绝，也不要挂上一个
 缺行的预设。装完想确认每一行都还解析得到：
 

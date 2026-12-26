@@ -18,6 +18,7 @@ import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { findSharedModules } from './shared-modules.mjs'
 
 if (process.env.DSH_REVERSE_MODE_LIVE !== '1') {
   process.stdout.write('skip: set DSH_REVERSE_MODE_LIVE=1 to run against the real REA server\n')
@@ -25,9 +26,9 @@ if (process.env.DSH_REVERSE_MODE_LIVE !== '1') {
 }
 
 const here = dirname(fileURLToPath(import.meta.url))
-const sharedModules = join(homedir(), '.dsh', 'profiles', 'node_modules')
-const cordisEntry = join(sharedModules, '@deepseek-ai', 'cordis', 'lib', 'index.js')
-if (!existsSync(cordisEntry)) {
+const sharedModules = findSharedModules('@deepseek-ai/cordis/lib/index.js')
+const cordisEntry = sharedModules === null ? '' : join(sharedModules, '@deepseek-ai', 'cordis', 'lib', 'index.js')
+if (sharedModules === null || !existsSync(cordisEntry)) {
   process.stdout.write(`skip: cordis is not reachable at ${cordisEntry}\n`)
   process.exit(0)
 }

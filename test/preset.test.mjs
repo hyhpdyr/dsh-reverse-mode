@@ -17,15 +17,16 @@ import { createRequire } from 'node:module'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { findSharedModules } from './shared-modules.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..')
 
-const sharedModules = join(homedir(), '.dsh', 'profiles', 'node_modules')
-const standardPatch = join(sharedModules, '@deepseek-ai', 'dsh-web-app', 'presets', 'standard.patch.yml')
-const jsYamlPath = join(sharedModules, 'js-yaml')
+const sharedModules = findSharedModules('@deepseek-ai/dsh-web-app/presets/standard.patch.yml')
+const standardPatch = sharedModules === null ? '' : join(sharedModules, '@deepseek-ai', 'dsh-web-app', 'presets', 'standard.patch.yml')
+const jsYamlPath = sharedModules === null ? '' : join(sharedModules, 'js-yaml')
 
-if (!existsSync(standardPatch) || !existsSync(jsYamlPath)) {
+if (sharedModules === null || !existsSync(standardPatch) || !existsSync(jsYamlPath)) {
   process.stdout.write(
     `skip: cannot reach the shipped preset (${standardPatch}) or js-yaml; ` +
       'run this test on a machine with a DSH installation\n',
